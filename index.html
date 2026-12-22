@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>متجر الأسر المنتجة | شرح التطبيق ودواله وأسئلة عليه</title>
+  <meta name="description" content="متجر الأسر المنتجة: تطبيق هجين (Cordova) لعرض وإدارة منتجات الأسر المنتجة، مع شرح واجهاته وتخزينه ودواله وأسئلة تفاعلية بحلول فورية.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#home"><span>🏠</span> الأسر المنتجة</a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="#about">المشروع</a>
+      <a href="#audience">الفئات</a>
+      <a href="#screens">الواجهات</a>
+      <a href="#storage">البيانات</a>
+      <a href="#future">فكرة مستقبلية</a>
+      <a href="#exam">للاختبار</a>
+      <a href="#demo">تجربة</a>
+      <a href="#functions">الدوال</a>
+      <a href="#lifecycle">دورة الحياة</a>
+      <a href="#errors">الأخطاء</a>
+      <a href="#quiz">الأسئلة</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="pill">تطبيق هجين • Cordova • HTML / CSS / JavaScript</p>
+      <h1>متجر الأسر المنتجة</h1>
+      <p class="lead">تطبيق جوال يعرض منتجات الأسر المنتجة ويساعد على إدارتها. وهذي الصفحة تشرح فكرته وواجهاته ودواله من كوده الحقيقي، وتختبر فهمك بأسئلة يظهر حلها فورًا.</p>
+      <div class="hero-btns">
+        <a class="btn primary" href="#quiz">ابدأ الأسئلة</a>
+        <a class="btn" href="#functions">تصفّح الدوال</a>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <!-- ========== وصف المشروع ========== -->
+  <section id="about" class="sec">
+    <div class="wrap">
+      <h2>وصف المشروع</h2>
+      <div class="grid g2">
+        <article class="card">
+          <h3>ايش هو؟</h3>
+          <p><b>متجر الأسر المنتجة</b> تطبيق هجين لعرض وإدارة منتجات الأسر المنتجة مثل العسل والقهوة والمعمول. مكتوب بتقنيات الويب، ويشتغل كتطبيق جوال عن طريق Apache Cordova.</p>
+          <p>كلمة <b>هجين</b> معناها: كود واحد بـ HTML وCSS وJavaScript يعمل داخل WebView، ويوصل لميزات الجهاز (الشبكة، الملفات، الكاميرا) عن طريق إضافات Cordova.</p>
+        </article>
+        <article class="card">
+          <h3>ايش الغرض منه؟</h3>
+          <ul class="ticks">
+            <li>إبراز منتجات الأسر المحلية في مكان واحد.</li>
+            <li>تسهيل إضافة المنتجات والبحث فيها وترتيبها.</li>
+            <li>العمل بدون إنترنت، لأن البيانات محفوظة على الجهاز.</li>
+            <li>واجهة عربية بسيطة تناسب الجوال والتابلت والوضع الداكن.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== الفئات المستهدفة ========== -->
+  <section id="audience" class="sec alt">
+    <div class="wrap">
+      <h2>الفئات المستهدفة</h2>
+      <div class="grid g4">
+        <article class="card c"><div class="big">👩‍🍳</div><h3>الأسر المنتجة</h3><p>تعرض منتجاتها وتنظّمها بدون موقع أو خبرة تقنية.</p></article>
+        <article class="card c"><div class="big">🛍️</div><h3>المتسوقون</h3><p>يبحثون عن منتجات منزلية محلية ويشوفون تفاصيلها.</p></article>
+        <article class="card c"><div class="big">🤝</div><h3>الجمعيات والجهات الداعمة</h3><p>تحتاج حصر المنتجات وإبراز الأسر في المعارض والفعاليات.</p></article>
+        <article class="card c"><div class="big">🎓</div><h3>طلاب البرمجة</h3><p>يتعلمون التطبيقات الهجينة من مشروع عملي.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== الواجهات ========== -->
+  <section id="screens" class="sec">
+    <div class="wrap">
+      <h2>أهم الواجهات وكيف يتنقل المستخدم</h2>
+      <p class="sub">التطبيق صفحة واحدة فيها أربع شاشات. الشريط السفلي ينقلك بينها، والموجّه (<code>router.js</code>) يغيّر الرابط ويظهر الشاشة المناسبة. جرّب بنفسك:</p>
+      <div class="phone-row">
+        <div class="phone" aria-label="نموذج مصغّر للتطبيق">
+          <div class="ptop"><b>متجر الأسر المنتجة</b><small id="pTitle"></small></div>
+          <div class="pbody" id="pBody"></div>
+          <div class="pnav" id="pNav"></div>
+        </div>
+        <div>
+          <div class="card route" aria-live="polite">
+            <span>الرابط الحالي: <code id="pHash"></code></span>
+            <span>سجل الرجوع: <code id="pHist"></code></span>
+            <button class="btn sm" id="pBack" type="button">زر الرجوع في الجهاز</button>
+          </div>
+          <div class="screens">
+            <article class="card"><h3>1. القائمة <code>#/list</code></h3><p>شاشة البداية: بطاقات المنتجات مع خانة بحث وترتيب بالأهمية أو العنوان. المنتج اللي أهميته 7 فأكثر تظهر عليه كلمة "عاجل".</p></article>
+            <article class="card"><h3>2. التفاصيل <code>#/detail/رقم</code></h3><p>يوصل لها من زر "التفاصيل" في البطاقة. فيها اسم المنتج ووصفه وأهميته، وزر "العودة للقائمة".</p></article>
+            <article class="card"><h3>3. إضافة منتج <code>#/add</code></h3><p>نموذج لبيانات المنتج. المفروض بعد الحفظ يتحقق من البيانات ثم يرجع للقائمة ويظهر المنتج الجديد.</p></article>
+            <article class="card"><h3>4. حول <code>#/about</code></h3><p>اسم التطبيق وفكرته ورقم الإصدار.</p></article>
+          </div>
+          <p class="note"><b>زر الرجوع:</b> لو أنت في القائمة يغلق التطبيق، ولو في أي شاشة ثانية يرجعك للشاشة السابقة. وأي رابط غير معروف يرجّعك للقائمة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== التخزين ========== -->
+  <section id="storage" class="sec alt">
+    <div class="wrap">
+      <h2>وين تنحفظ البيانات؟</h2>
+      <p class="sub">كل البيانات على <b>جهاز المستخدم نفسه</b>، وما فيه قاعدة بيانات على سيرفر. المنتجات تكون في الذاكرة أثناء التشغيل، وكل تغيير فيها ينحفظ تلقائيًا في <code>localStorage</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المكان والمفتاح</th><th>ايش ينحفظ فيه</th><th>متى يضيع؟</th><th>الملف</th></tr></thead>
+          <tbody id="storeRows"></tbody>
+        </table>
+      </div>
+      <h3 class="mt">رحلة المنتج من الإضافة إلى الحفظ</h3>
+      <ol class="steps">
+        <li><div><span class="nm">App.store.add(item)</span><p>يتحقق من البيانات، يعطي المنتج رقمًا جديدًا ويضيفه للمصفوفة في الذاكرة.</p></div></li>
+        <li><div><span class="nm">App.store.notify()</span><p>يخبر كل المشتركين أن البيانات تغيّرت.</p></div></li>
+        <li><div><span class="nm">App.views.renderList()</span><p>المشترك الأول: يعيد رسم القائمة على الشاشة.</p></div></li>
+        <li><div><span class="nm">App.persist.save(items)</span><p>المشترك الثاني: يحوّل المنتجات إلى نص JSON ويحفظها في localStorage.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== فكرة مستقبلية ========== -->
+  <section id="future" class="sec">
+    <div class="wrap">
+      <h2>فكرة مشروع مستقبلية</h2>
+      <article class="card idea">
+        <h3>💡 «من بيتهم»: طلب المنتجات من الأسر القريبة منك</h3>
+        <p>تطبيق يبني على هذا المشروع ويحوّله من عرض منتجات إلى <b>طلب حقيقي</b>: المتسوق يفتح الخريطة، يشوف الأسر المنتجة القريبة، يطلب من بيتهم ويتابع حالة طلبه، والأسرة يوصلها إشعار وتقبل الطلب أو تعتذر.</p>
+        <p><b>المشكلة اللي يحلها:</b> كثير من الأسر تبيع عن طريق رسائل متفرقة، فتضيع الطلبات ويصعب على المتسوق يعرف من القريب منه وايش المتوفر اليوم.</p>
+      </article>
+      <h3 class="mt">كيف تبدأ فيه خطوة خطوة؟</h3>
+      <ol class="steps">
+        <li><div><b>حسابات وسيرفر</b><p>حساب للأسرة وحساب للمتسوق، وقاعدة بيانات مشتركة بدل التخزين على جهاز واحد.</p></div></li>
+        <li><div><b>صور المنتجات</b><p>إكمال <code>camera.js</code> و<code>gallery.js</code> حتى تصوّر الأسرة منتجها من الجوال.</p></div></li>
+        <li><div><b>الأسر القريبة</b><p>استخدام إضافة الموقع <code>geolocation</code>، وهي مضافة أصلًا في <code>config.xml</code>.</p></div></li>
+        <li><div><b>الطلب ومتابعته</b><p>جديد ← مقبول ← جاهز ← تم التسليم. ولو انقطع النت ينتظر الطلب في <code>sync.js</code> ويُرسل لاحقًا.</p></div></li>
+        <li><div><b>التقييم والإشعارات</b><p>تقييم بعد الاستلام، وإشعار للأسرة عند كل طلب جديد.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== ملخص للاختبار ========== -->
+  <section id="exam" class="sec alt">
+    <div class="wrap">
+      <h2>ملخص للاختبار</h2>
+      <p class="sub">وصف جاهز للمشروع لو جاك في الاختبار أو العرض.</p>
+      <div class="grid g2">
+        <article class="card">
+          <h3>الوصف القصير</h3>
+          <p>متجر الأسر المنتجة تطبيق هجين مبني بـ Cordova، يعرض منتجات الأسر المنتجة ويسهّل البحث فيها وترتيبها وإدارتها، ويحفظ البيانات على جهاز المستخدم.</p>
+        </article>
+        <article class="card">
+          <h3>الوصف الكامل</h3>
+          <p>التطبيق صفحة واحدة بأربع شاشات يتنقل بينها موجّه يعتمد على الرابط (hash). المنتجات في مخزن مركزي <code>App.store</code>، وأي تغيير فيه يحدّث الشاشة ويُحفظ في <code>localStorage</code>. وتبدأ كل الوحدات بعد حدث <code>deviceready</code>.</p>
+        </article>
+      </div>
+
+      <h3 class="mt">التقنيات المستخدمة</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>التقنية</th><th>وين تُستخدم</th></tr></thead>
+          <tbody>
+            <tr><td>Apache Cordova</td><td>تشغيل صفحات الويب كتطبيق جوال والوصول لميزات الجهاز</td></tr>
+            <tr><td>HTML + CSS</td><td>الشاشات الأربع، والتجاوب مع الجوال والتابلت، والوضع الداكن</td></tr>
+            <tr><td>JavaScript</td><td>كل المنطق، مقسّم إلى وحدات داخل الكائن App</td></tr>
+            <tr><td>localStorage / sessionStorage</td><td>حفظ المنتجات والمظهر / حفظ المسودة</td></tr>
+            <tr><td>cordova-plugin-file</td><td>النسخة الاحتياطية backup.json</td></tr>
+            <tr><td>fetch</td><td>إرسال العمليات المؤجلة عند رجوع الإنترنت</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mt">حالة الأجزاء في النسخة الحالية</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الجزء</th><th>الحالة</th></tr></thead>
+          <tbody>
+            <tr><td class="t">التنقل، القائمة، البحث والترتيب، المظهر</td><td>✅ شغّالة</td></tr>
+            <tr><td class="t">نموذج الإضافة، المسودة، الحذف بالسحب، تفاصيل كل منتج، عرض المنتجات المحفوظة عند التشغيل</td><td>🔧 دوالها مكتوبة، وباقي ربطها الكامل بالواجهة</td></tr>
+            <tr><td class="t">المزامنة، النسخ الاحتياطي، التصدير، حفظ جهة اتصال، الخزنة</td><td>🔧 دوالها مكتوبة، وما لها أزرار في الواجهة للحين</td></tr>
+            <tr><td class="t">الكاميرا، المعرض، المرفقات، الاستيراد، البحث في جهات الاتصال</td><td>📝 مخطط لها (الملفات فيها TODO)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mt">أسئلة محتملة (اضغط لعرض الجواب)</h3>
+      <div class="faq">
+        <details><summary>ليش تطبيق هجين وليس Native؟</summary><p>كود واحد يعمل على أكثر من منصة، وأسرع في التطوير. ومقابل ذلك قد يكون الأداء أقل من التطبيق الأصلي في الأشياء الثقيلة.</p></details>
+        <details><summary>ليش ننتظر deviceready؟</summary><p>لأن إضافات Cordova مثل device ما تكون جاهزة قبله، واستخدامها مبكرًا يسبب خطأ.</p></details>
+        <details><summary>ليش localStorage؟</summary><p>لأن البيانات نصية وبسيطة وقليلة، وتبقى بعد إغلاق التطبيق بدون سيرفر. لكنه محدود الحجم وما يناسب الصور الكبيرة.</p></details>
+        <details><summary>ايش الفرق بين localStorage و sessionStorage؟</summary><p>الأول يبقى بعد إغلاق التطبيق، والثاني ينتهي بانتهاء الجلسة. لذلك المنتجات في الأول والمسودة في الثاني.</p></details>
+        <details><summary>ايش فايدة subscribe و notify؟</summary><p>المخزن ما يحتاج يعرف من يستخدمه: يعلن أن البيانات تغيّرت، وكل مشترك (العرض، الحفظ) يسوي شغله.</p></details>
+        <details><summary>ليش textContent وليس innerHTML لعرض اسم المنتج؟</summary><p>لأن textContent يعرض النص كما هو، فلو كتب أحد كود HTML في الاسم ما يتنفّذ (حماية من XSS).</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== تجربة ========== -->
+  <section id="demo" class="sec">
+    <div class="wrap">
+      <h2>تجربة مصغّرة: أضف منتجك</h2>
+      <p class="sub">نسخة مبسّطة من فكرة المخزن: تحقق، إضافة، ترتيب، حذف مع تراجع، وحفظ في متصفحك.</p>
+      <div class="grid g2">
+        <form id="demoForm" class="card form" autocomplete="off" novalidate>
+          <label>اسم المنتج <input id="dTitle" type="text" maxlength="40" placeholder="مثال: عسل طبيعي"></label>
+          <label>الأهمية (من 1 إلى 10) <input id="dLevel" type="number" value="5"></label>
+          <label>ملاحظة (اختياري) <input id="dNote" type="text" maxlength="80"></label>
+          <p id="dErr" class="err" role="alert" hidden></p>
+          <button class="btn primary" type="submit">أضف واحفظ</button>
+        </form>
+        <div class="card">
+          <div class="tools">
+            <h3>منتجاتي</h3>
+            <select id="dSort" aria-label="ترتيب المنتجات"><option value="level">بالأهمية</option><option value="title">بالعنوان</option></select>
+          </div>
+          <ul id="dList" class="meds"></ul>
+          <p id="dEmpty" class="muted">ما أضفت أي منتج للحين.</p>
+          <div id="dUndo" class="undo" hidden><span>تم حذف المنتج</span><button class="btn sm" id="dUndoBtn" type="button">تراجع</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== الدوال ========== -->
+  <section id="functions" class="sec alt">
+    <div class="wrap">
+      <h2>الدوال وفايدتها</h2>
+      <p class="sub">كل بطاقة مأخوذة من ملف حقيقي في المشروع، مع اسم الملف وسطر من كوده.</p>
+      <div class="tools">
+        <input id="fnSearch" type="search" aria-label="ابحث عن دالة" placeholder="🔎 ابحث عن دالة... مثال: notify">
+        <div class="chips" id="fnChips"></div>
+      </div>
+      <div class="grid g3" id="fnGrid"></div>
+      <p id="fnEmpty" class="muted" hidden>ما لقيت دالة بهذا الاسم.</p>
+    </div>
+  </section>
+
+  <!-- ========== دورة الحياة ========== -->
+  <section id="lifecycle" class="sec">
+    <div class="wrap">
+      <h2>دورة الحياة وترتيب التنفيذ</h2>
+      <p class="sub">الرقم يوضح <strong>الترتيب</strong>: أيهم يشتغل أول وأيهم آخر. اختر الجزء اللي تبي تتبعه.</p>
+      <div class="chips" id="lcTabs"></div>
+      <ol class="steps" id="lcSteps"></ol>
+      <div class="card live">
+        <h3>🎮 محاكي الأحداث</h3>
+        <p class="muted">اضغط على تصرّف وشوف الأحداث والدوال بالترتيب، حسب تصميم الكود:</p>
+        <div class="chips" id="simBtns"></div>
+        <ol id="simLog" class="log"></ol>
+        <p id="simEmpty" class="muted">ما جربت أي تصرف للحين.</p>
+        <button class="btn sm" id="simClear" type="button">مسح السجل</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== الأخطاء ========== -->
+  <section id="errors" class="sec alt">
+    <div class="wrap">
+      <h2>الأخطاء (Errors)</h2>
+      <p class="sub">أخطاء يتعامل معها كود المشروع أو ممكن تواجهها فيه، مع سطر من الكود لكل واحد.</p>
+      <div class="grid g3" id="errGrid"></div>
+      <h3 class="mt">كلمات التعامل مع الأخطاء</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الصيغة</th><th>معناها</th><th>مثال في المشروع</th></tr></thead>
+          <tbody id="errConcepts"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== الأسئلة ========== -->
+  <section id="quiz" class="sec">
+    <div class="wrap">
+      <h2>اختبر نفسك</h2>
+      <p class="sub">اختر الإجابة، وبعدها يظهر لك الحل والشرح.</p>
+      <div class="scorebar" aria-live="polite">
+        <div><b id="qDone">0</b> / <b id="qTotal">0</b> أُجيب عليها</div>
+        <div>✅ صحيحة: <b id="qRight">0</b></div>
+        <div>❌ خاطئة: <b id="qWrong">0</b></div>
+        <div class="bar"><span id="qBar"></span></div>
+      </div>
+      <div class="tools">
+        <div class="chips" id="qChips"></div>
+        <div class="acts">
+          <button class="btn sm" id="qShuffle" type="button">🔀 اخلط الأسئلة</button>
+          <button class="btn sm" id="qReset" type="button">↺ ابدأ من جديد</button>
+        </div>
+      </div>
+      <div id="qList" class="qlist"></div>
+      <div id="qFinal" class="card final" hidden></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p><b>متجر الأسر المنتجة</b> • مشروع تعليمي • <span id="year"></span></p></div>
+</footer>
+
+</body>
+</html>
