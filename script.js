@@ -83,7 +83,7 @@ function renderPhone() {
     body.push(el('div', { class: 'big', text: p.icon }), el('b', { text: p.title }), el('p', { text: 'مستوى الأهمية: ' + p.level }),
       el('button', { class: 'pbtn full', type: 'button', text: 'العودة للقائمة', click: () => phoneGo('list') }));
   } else if (screen === 'add') {
-    ['اسم المنتج', 'السعر', 'وصف المنتج'].forEach(t => body.push(el('b', { text: t }), el('div', { class: 'pfield', text: '…' })));
+    ['اسم المنتج', 'الأهمية (من 1 إلى 10)', 'وصف المنتج'].forEach(t => body.push(el('b', { text: t }), el('div', { class: 'pfield', text: '…' })));
     body.push(el('button', { class: 'pbtn full', type: 'button', text: 'إضافة المنتج', click: () => phoneGo('list') }));
   } else {
     body.push(el('div', { class: 'big', text: '🏠' }), el('b', { text: 'متجر الأسر المنتجة' }), el('p', { text: 'الإصدار 1.0' }));
@@ -133,19 +133,24 @@ function clearSim() {
 }
 
 /* ---------- الأسئلة ---------- */
-let qCat = 'الكل';
+const Q_PROJECT = 'عن المشروع', Q_CODE = 'عن الكود';
+let qCat = Q_PROJECT;
 let qOrder = QUESTIONS.map((_, i) => i);
 const optOrder = QUESTIONS.map(q => shuffle([q.ok, ...q.bad]));
 let picks = new Map();                 // رقم السؤال → نص الإجابة المختارة
 
-const visibleQuestions = () => qOrder.filter(i => qCat === 'الكل' || QUESTIONS[i].cat === qCat);
+const inCat = q => {
+  const project = PROJECT_CATS.includes(q.cat);
+  return qCat === 'الكل' || q.cat === qCat || (qCat === Q_PROJECT && project) || (qCat === Q_CODE && !project);
+};
+const visibleQuestions = () => qOrder.filter(i => inCat(QUESTIONS[i]));
 
 function renderQuiz() {
-  makeChips($('#qChips'), ['الكل', ...new Set(QUESTIONS.map(q => q.cat))], qCat, name => { qCat = name; renderQuiz(); });
+  makeChips($('#qChips'), [Q_PROJECT, Q_CODE, 'الكل', ...new Set(QUESTIONS.map(q => q.cat))], qCat, name => { qCat = name; renderQuiz(); });
   $('#qList').replaceChildren(...visibleQuestions().map((idx, n) => {
     const q = QUESTIONS[idx];
     const card = el('article', { class: 'q' },
-      el('div', { class: 'qh' }, el('span', {}, `سؤال ${n + 1} • `, el('code', { text: q.file })), el('span', { class: 'tag', text: q.cat })),
+      el('div', { class: 'qh' }, el('span', {}, `سؤال ${n + 1}`, ...(q.file ? [' • ', el('code', { text: q.file })] : [])), el('span', { class: 'tag', text: q.cat })),
       el('h4', { text: q.q }), ...(q.code ? [el('pre', { class: 'code', text: q.code })] : []),
       el('div', { class: 'opts' }, ...optOrder[idx].map(t =>
         el('button', { class: 'opt', type: 'button', text: t, click: () => { if (!picks.has(idx)) { picks.set(idx, t); reveal(card, idx); updateScore(); } } }))),

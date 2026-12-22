@@ -161,6 +161,7 @@ td:first-child{font-family:Consolas,monospace;direction:ltr;text-align:left;colo
 td.t,th.t{font-family:inherit;direction:rtl;text-align:right;white-space:normal;min-width:130px}
 td{min-width:150px}
 .logo{white-space:nowrap}
+.nav{scrollbar-width:none}
 .fn .head,.q .qh{flex-wrap:wrap}
 .fn .name{overflow-wrap:anywhere;min-width:0}
 .grid>*,.phone-row>*,.screens>*{min-width:0}
