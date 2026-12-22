@@ -133,27 +133,28 @@ function clearSim() {
 }
 
 /* ---------- الأسئلة ---------- */
-const Q_PROJECT = 'عن المشروع', Q_CODE = 'عن الكود';
-let qCat = Q_PROJECT;
+const Q_GENERAL = 'أسئلة عامة', Q_CODE = 'من كود مشروعي';
+let qCat = Q_GENERAL;
 let qOrder = QUESTIONS.map((_, i) => i);
 const optOrder = QUESTIONS.map(q => shuffle([q.ok, ...q.bad]));
 let picks = new Map();                 // رقم السؤال → نص الإجابة المختارة
 
 const inCat = q => {
-  const project = PROJECT_CATS.includes(q.cat);
-  return qCat === 'الكل' || q.cat === qCat || (qCat === Q_PROJECT && project) || (qCat === Q_CODE && !project);
+  const general = GENERAL_CATS.includes(q.cat);
+  return q.cat === qCat || (qCat === Q_GENERAL && general) || (qCat === Q_CODE && !general);
 };
 const visibleQuestions = () => qOrder.filter(i => inCat(QUESTIONS[i]));
 
 function renderQuiz() {
-  makeChips($('#qChips'), [Q_PROJECT, Q_CODE, 'الكل', ...new Set(QUESTIONS.map(q => q.cat))], qCat, name => { qCat = name; renderQuiz(); });
+  const showGeneral = qCat === Q_GENERAL || GENERAL_CATS.includes(qCat);
+  makeChips($('#qChips'), [Q_GENERAL, Q_CODE, ...new Set(QUESTIONS.map(q => q.cat).filter(c => GENERAL_CATS.includes(c) === showGeneral))], qCat, name => { qCat = name; renderQuiz(); });
   $('#qList').replaceChildren(...visibleQuestions().map((idx, n) => {
     const q = QUESTIONS[idx];
     const card = el('article', { class: 'q' },
       el('div', { class: 'qh' }, el('span', {}, `سؤال ${n + 1}`, ...(q.file ? [' • ', el('code', { text: q.file })] : [])), el('span', { class: 'tag', text: q.cat })),
       el('h4', { text: q.q }), ...(q.code ? [el('pre', { class: 'code', text: q.code })] : []),
       el('div', { class: 'opts' }, ...optOrder[idx].map(t =>
-        el('button', { class: 'opt', type: 'button', text: t, click: () => { if (!picks.has(idx)) { picks.set(idx, t); reveal(card, idx); updateScore(); } } }))),
+        el('button', { class: 'opt', type: 'button', dir: /[\u0600-\u06FF]/.test(t) ? 'rtl' : 'ltr', text: t, click: () => { if (!picks.has(idx)) { picks.set(idx, t); reveal(card, idx); updateScore(); } } }))),
       el('div', { class: 'sol', hidden: '', role: 'status' }));
     if (picks.has(idx)) reveal(card, idx);
     return card;
